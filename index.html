@@ -328,47 +328,47 @@ function countUp(el){const raw=el.textContent.trim();const suffix=raw.replace(/[
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){countUp(e.target);so.unobserve(e.target);}}),{threshold:.6});
 document.querySelectorAll('.hstat b').forEach(b=>so.observe(b));
 /* genie typewriter */
-const LINES=["Hi, I'm Abanoub's genie ✨","I turn training into play.","4 simulations — want a peek? \U0001F447","Tap me to chat anytime!"];
+const LINES=["Hi, I'm Abanoub's genie ✨","I turn training into play.","4 simulations — want a peek? 👇","Tap me to chat anytime!"];
 let li=0,ci=0,del=false;const out=document.getElementById('speechtxt');
 function type(){const cur=LINES[li];out.textContent=del?cur.slice(0,ci--):cur.slice(0,ci++);if(!del&&ci===cur.length+1){del=true;setTimeout(type,1500);return;}if(del&&ci<0){del=false;li=(li+1)%LINES.length;setTimeout(type,200);return;}setTimeout(type,del?32:55);}
 if(out)type();
 const gn=document.getElementById('genie');if(gn)gn.onclick=openChat;
 /* demo: psychology of money */
 (function(){const elC=document.getElementById('pmCoins'),elB=document.getElementById('pmBar'),elP=document.getElementById('pmProfit'),elY=document.getElementById('pmYear'),fx=document.getElementById('pmFx');let profit=0,used=42,yr=1;const bars=document.querySelectorAll('.pm-chart span');
-setInterval(()=>{used+=(Math.random()*8-3);if(used>92)used=92;if(used<35)used=35;if(elB)elB.style.width=used.toFixed(0)+'%';profit+=Math.round(Math.random()*40+10);if(elP)elP.textContent='▲ Net profit +'+profit+' zen';if(elC)elC.textContent=540-Math.round(used*2.4)+profit;bars.forEach(b=>b.style.height=(30+Math.random()*65)+'%');if(fx){const c=document.createElement('span');c.className='pm-coin';c.textContent='\U0001FA99';c.style.left=(20+Math.random()*60)+'%';fx.appendChild(c);setTimeout(()=>c.remove(),1600);}},900);
+setInterval(()=>{used+=(Math.random()*8-3);if(used>92)used=92;if(used<35)used=35;if(elB)elB.style.width=used.toFixed(0)+'%';profit+=Math.round(Math.random()*40+10);if(elP)elP.textContent='▲ Net profit +'+profit+' zen';if(elC)elC.textContent=540-Math.round(used*2.4)+profit;bars.forEach(b=>b.style.height=(30+Math.random()*65)+'%');if(fx){const c=document.createElement('span');c.className='pm-coin';c.textContent='🪙';c.style.left=(20+Math.random()*60)+'%';fx.appendChild(c);setTimeout(()=>c.remove(),1600);}},900);
 setInterval(()=>{yr=yr%3+1;if(elY)elY.textContent='Year '+yr+' of 3';},4500);})();
 /* demo: aftermath */
-(function(){const s=document.getElementById('amStatus'),v=document.getElementById('amServed'),team=document.getElementById('amTeam'),nodes=document.querySelectorAll('.am .node');const states=['⚠ Crisis unfolding…','\U0001F4E1 Dispatching team…','\U0001F91D Serving customer…','✅ Resolved!'];const pos=[[20,24],[40,55],[66,30],[74,64]];let i=0,served=0,n=0;
+(function(){const s=document.getElementById('amStatus'),v=document.getElementById('amServed'),team=document.getElementById('amTeam'),nodes=document.querySelectorAll('.am .node');const states=['⚠ Crisis unfolding…','📡 Dispatching team…','🤝 Serving customer…','✅ Resolved!'];const pos=[[20,24],[40,55],[66,30],[74,64]];let i=0,served=0,n=0;
 setInterval(()=>{i=(i+1)%states.length;if(s)s.textContent=states[i];if(i===1&&team){team.style.left=pos[n][0]+'%';team.style.top=pos[n][1]+'%';}if(i===3){if(nodes[n])nodes[n].classList.add('served');served=(served%4)+1;if(v)v.textContent='Served '+served+'/4';n=(n+1)%4;if(served===4)setTimeout(()=>nodes.forEach(x=>x.classList.remove('served')),1200);}},1400);})();
 /* demo: disc */
 (function(){const qs=document.querySelectorAll('.disc .q'),L=document.getElementById('discL'),P=document.getElementById('discP');const info=[['D','Dominance'],['I','Influence'],['S','Steadiness'],['C','Conscientious']];let i=0;
 setInterval(()=>{qs.forEach(q=>q.classList.remove('on'));if(qs[i])qs[i].classList.add('on');if(L){L.textContent=info[i][0];P.textContent=(64+Math.floor(Math.random()*34))+'%';}i=(i+1)%qs.length;},950);})();
 /* demo: ticket to life */
-(function(){const tok=document.getElementById('ttlTok'),cap=document.getElementById('ttlCap'),dice=document.getElementById('ttlDice'),conf=document.getElementById('ttlConf');const sq=[...document.querySelectorAll('.ttl .sq')];const stops=[10,32,54,76],caps=['\U0001F393 Choose your education','\U0001F4BC Land your first job','\U0001F3E0 Build your future','\U0001F3C6 Reach your goals!'];const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];let i=0;
+(function(){const tok=document.getElementById('ttlTok'),cap=document.getElementById('ttlCap'),dice=document.getElementById('ttlDice'),conf=document.getElementById('ttlConf');const sq=[...document.querySelectorAll('.ttl .sq')];const stops=[10,32,54,76],caps=['🎓 Choose your education','💼 Land your first job','🏠 Build your future','🏆 Reach your goals!'];const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];let i=0;
 function burst(x){if(!conf)return;for(let k=0;k<16;k++){const s=document.createElement('span');s.style.left=x+'%';s.style.background=['#ff6b6b','#ffd34d','#34d399','#60a5fa','#ff5fa2'][k%5];s.style.setProperty('--dx',(Math.random()*120-60)+'px');s.style.setProperty('--dy',(-40-Math.random()*70)+'px');conf.appendChild(s);setTimeout(()=>s.remove(),1100);}}
 function step(){if(dice){dice.classList.remove('roll');void dice.offsetWidth;dice.classList.add('roll');let r=0;const ri=setInterval(()=>{dice.textContent=faces[Math.floor(Math.random()*6)];if(++r>5)clearInterval(ri);},80);}setTimeout(()=>{i=(i+1)%stops.length;if(tok)tok.style.left=stops[i]+'%';if(cap)cap.textContent=caps[i];sq.forEach(s=>s.classList.remove('active'));if(sq[i])sq[i].classList.add('active');if(i===stops.length-1)burst(stops[i]);},650);}
 step();setInterval(step,2200);})();
 /* chatbot */
 const chat=document.getElementById('chat'),body=document.getElementById('chatBody'),fab=document.getElementById('fab');let chatStarted=false;
 function toggleChat(){chat.classList.toggle('open');if(chat.classList.contains('open'))openChat();}
-function openChat(){chat.classList.add('open');const p=fab.querySelector('.ping');if(p)p.style.display='none';if(!chatStarted){chatStarted=true;bot("Hi! I'm Abanoub's genie \U0001F9DE — your guide to learning made fun. What can I help with? Try a button below \U0001F447");}}
+function openChat(){chat.classList.add('open');const p=fab.querySelector('.ping');if(p)p.style.display='none';if(!chatStarted){chatStarted=true;bot("Hi! I'm Abanoub's genie 🧞 — your guide to learning made fun. What can I help with? Try a button below 👇");}}
 function add(t,c){const d=document.createElement('div');d.className='msg '+c;d.innerHTML=t;body.appendChild(d);body.scrollTop=body.scrollHeight;}
 function bot(t){setTimeout(()=>add(t,'bot'),250);}
 function ask(q){add(q,'user');respond(q);}
 function sendChat(){const i=document.getElementById('chatInput');if(!i.value.trim())return;ask(i.value.trim());i.value='';}
 const KB=[
-{k:['offer','do','service','solution','provide','help','skill'],a:"Abanoub designs <b>training &amp; simulations</b> end-to-end: business simulations, serious &amp; board games, learning experience design, facilitation / train-the-trainer, assessment design and career mapping. Which fits your need? \U0001F60A"},
-{k:['simulation','game','sims','demo','play','work','project'],a:"There are 4 flagship simulations: <b>Psychology of Money</b> (finance), <b>Aftermath</b> (multiplayer crisis), <b>DISC Leadership</b> (personality) and <b>Ticket to Life</b> (life skills). Scroll to <b>Work</b> to see the live previews! \U0001F3AE"},
-{k:['money','psychology','finance','zenzen'],a:"<b>Psychology of Money</b>: start with 540 zenzen and run a trading business over 3 years — buy stock, invest in cars &amp; retails, hire a team, and survive accidents, depreciation and a Year-3 loan. \U0001FA99"},
-{k:['aftermath','crisis','multiplayer'],a:"<b>Aftermath</b> is a multiplayer, map-based crisis simulation — teams serve customers and make tough calls under pressure. Great for decision-making &amp; teamwork. \U0001F5FA️"},
-{k:['disc','leadership','personality'],a:"<b>DISC-Based Leadership</b> uses the DISC model in a role-play game to build self-awareness and adaptive leadership. \U0001F9ED"},
-{k:['ticket','life'],a:"<b>Ticket to Life</b> is a life-design board game — every square is a real choice about education, money and career. Perfect for youth &amp; early-career programs. \U0001F3B2"},
-{k:['price','cost','pricing','budget','quote'],a:"Pricing depends on scope — a single workshop kit vs. a full custom program. Best next step is a quick chat. Type <b>contact</b> or use the buttons below. \U0001F4AC"},
-{k:['book','demo','contact','call','meeting','reach','email','talk','hire'],a:"Love it! Email <b>abanobmaged311@gmail.com</b> or connect on <a href='https://www.linkedin.com/in/abanoub-armanios/' target='_blank'>LinkedIn</a>. Scroll to <b>Contact</b> too. \U0001F680"},
+{k:['offer','do','service','solution','provide','help','skill'],a:"Abanoub designs <b>training &amp; simulations</b> end-to-end: business simulations, serious &amp; board games, learning experience design, facilitation / train-the-trainer, assessment design and career mapping. Which fits your need? 😊"},
+{k:['simulation','game','sims','demo','play','work','project'],a:"There are 4 flagship simulations: <b>Psychology of Money</b> (finance), <b>Aftermath</b> (multiplayer crisis), <b>DISC Leadership</b> (personality) and <b>Ticket to Life</b> (life skills). Scroll to <b>Work</b> to see the live previews! 🎮"},
+{k:['money','psychology','finance','zenzen'],a:"<b>Psychology of Money</b>: start with 540 zenzen and run a trading business over 3 years — buy stock, invest in cars &amp; retails, hire a team, and survive accidents, depreciation and a Year-3 loan. 🪙"},
+{k:['aftermath','crisis','multiplayer'],a:"<b>Aftermath</b> is a multiplayer, map-based crisis simulation — teams serve customers and make tough calls under pressure. Great for decision-making &amp; teamwork. 🗺️"},
+{k:['disc','leadership','personality'],a:"<b>DISC-Based Leadership</b> uses the DISC model in a role-play game to build self-awareness and adaptive leadership. 🧭"},
+{k:['ticket','life'],a:"<b>Ticket to Life</b> is a life-design board game — every square is a real choice about education, money and career. Perfect for youth &amp; early-career programs. 🎲"},
+{k:['price','cost','pricing','budget','quote'],a:"Pricing depends on scope — a single workshop kit vs. a full custom program. Best next step is a quick chat. Type <b>contact</b> or use the buttons below. 💬"},
+{k:['book','demo','contact','call','meeting','reach','email','talk','hire'],a:"Love it! Email <b>abanobmaged311@gmail.com</b> or connect on <a href='https://www.linkedin.com/in/abanoub-armanios/' target='_blank'>LinkedIn</a>. Scroll to <b>Contact</b> too. 🚀"},
 {k:['abanoub','who','you','about','background','founder','experience'],a:"<b>Abanoub Armanios</b> is a learning experience designer and founder of Enlighten — MBA + engineering background, on a mission to turn training into play. ✨"},
-{k:['hi','hello','hey','salam','start'],a:"Hey there! \U0001F44B Ask me about the simulations, what Abanoub does, or how to get in touch."},
-{k:['thank','thanks','great','cool','awesome','nice'],a:"Anytime! \U0001F9DE If you'd like to move forward, type <b>contact</b> and I'll point you the right way."}
+{k:['hi','hello','hey','salam','start'],a:"Hey there! 👋 Ask me about the simulations, what Abanoub does, or how to get in touch."},
+{k:['thank','thanks','great','cool','awesome','nice'],a:"Anytime! 🧞 If you'd like to move forward, type <b>contact</b> and I'll point you the right way."}
 ];
-function respond(q){const t=q.toLowerCase();let best=null;for(const it of KB){if(it.k.some(w=>t.includes(w))){best=it;break;}}bot(best?best.a:"Good question! I can tell you about <b>services</b>, the <b>4 simulations</b>, <b>pricing</b>, or how to <b>get in touch</b>. Which would you like? \U0001F60A");}
+function respond(q){const t=q.toLowerCase();let best=null;for(const it of KB){if(it.k.some(w=>t.includes(w))){best=it;break;}}bot(best?best.a:"Good question! I can tell you about <b>services</b>, the <b>4 simulations</b>, <b>pricing</b>, or how to <b>get in touch</b>. Which would you like? 😊");}
 </script>
 </body></html>
